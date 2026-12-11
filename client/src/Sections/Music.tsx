@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { getSongs } from "../services/songs"
 import SongCard from "../components/SongCard"
+import Reveal from "../components/Reveal"
 
 type Song = {
   _id: string
@@ -16,32 +17,40 @@ type Song = {
 
 function Music() {
   const [songs, setSongs] = useState<Song[]>([])
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading")
 
   useEffect(() => {
-    const fetchSongs = async () => {
-      const data = await getSongs()
-      setSongs(data)
+    let cancelled = false
+    getSongs()
+      .then((data) => {
+        if (cancelled) return
+        setSongs(data ?? [])
+        setStatus("ready")
+      })
+      .catch(() => {
+        if (!cancelled) setStatus("error")
+      })
+    return () => {
+      cancelled = true
     }
-
-    fetchSongs()
   }, [])
 
   return (
     <section
       id="Music"
-      className="max-w-[100rem] mx-auto"
+      className="mx-auto max-w-[100rem] py-[clamp(3rem,8vw,6rem)]"
     >
       <div className="w-full px-[clamp(1rem,4vw,3rem)]">
 
         {/* Title */}
-        <div className="mb-[clamp(2rem,5vw,4rem)] text-center md:text-left ">
+        <Reveal className="mb-[clamp(2rem,5vw,4rem)] text-center md:text-left">
           <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold text-white tracking-tight ">
             My Tracks
           </h2>
           <p className="text-white/60 mt-2 text-md">
             A selection of my latest work
           </p>
-        </div>
+        </Reveal>
 
         {/* Grid */}
         <div
@@ -55,8 +64,10 @@ function Music() {
           "
         >
           {/* Existing songs */}
-          {songs.map((song) => (
-            <SongCard key={song._id} song={song} />
+          {songs.map((song, i) => (
+            <Reveal key={song._id} delay={i * 100}>
+              <SongCard song={song} />
+            </Reveal>
           ))}
 
           {/* Coming Soon Card */}
@@ -66,8 +77,8 @@ function Music() {
               flex flex-col items-center justify-center
               text-center
               border border-dashed border-white/20
-              rounded-sm
-              bg-[#1c2024]/40
+              rounded-lg min-h-[13.75rem] p-6
+              bg-white/[0.03]
               text-white/50
               transition-all duration-300
               hover:border-white/40 hover:text-white/70
@@ -83,11 +94,15 @@ function Music() {
 
         </div>
 
-        {/* Empty state */}
-        {songs.length === 0 && (
-          <div className="text-center text-white/50 mt-10">
-            No tracks available
-          </div>
+        {status === "loading" && (
+          <p role="status" className="mt-10 text-center text-white/50">
+            Loading tracks…
+          </p>
+        )}
+        {status === "error" && (
+          <p role="alert" className="mt-10 text-center text-white/60">
+            Tracks couldn’t be loaded right now. Please refresh the page or try again shortly.
+          </p>
         )}
 
       </div>

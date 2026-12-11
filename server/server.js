@@ -49,26 +49,35 @@ app.get("/test-email", async (req, res) => {
 });
 //hello@skye-music.co.uk
 // ✅ CONTACT ROUTE
-app.post("/contact", async (req, res) => {
-  console.log("🔥 CONTACT HIT:", req.body);
+const escapeHtml = (v) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const { firstName, lastName, email, message } = req.body;
+app.post("/contact", async (req, res) => {
+  const { firstName, lastName = "", email, message } = req.body || {};
+
+  if (!firstName || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: "Missing or invalid fields" });
+  }
+  if (String(message).length > 5000) {
+    return res.status(400).json({ error: "Message too long" });
+  }
+  const fullName = `${firstName} ${lastName}`.trim();
 
   try {
     const response = await resend.emails.send({
       from: "Portfolio <hello@skye-music.co.uk>",
       to: "lucasroberts13216@icloud.com",
       reply_to: email,
-      subject: `New message from ${firstName} ${lastName}`,
+      subject: `New message from ${fullName}`.replace(/[\r\n]+/g, " "),
       html: `
         <h2>New Contact Message</h2>
-        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Name:</strong> ${escapeHtml(fullName)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p><strong>Message:</strong></p>
-        <p>${message}</p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
       `,
       text: `
-Name: ${firstName} ${lastName}
+Name: ${fullName}
 Email: ${email}
 Message: ${message}
       `,

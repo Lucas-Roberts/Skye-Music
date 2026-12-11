@@ -1,79 +1,38 @@
 type AboutCardProps = {
+  label?: string
   title: string
   description: string
 }
 
-function AboutCard({ title, description }: AboutCardProps) {
+function AboutCard({ label = "About", title, description }: AboutCardProps) {
   return (
-    <div
+    <article
       className="
-        group
-        relative
-        h-full w-full
-        rounded-lg
-        overflow-hidden
-        bg-white/5
-        border border-white/10
-        transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]
-
-        hover:-translate-y-2
-        hover:border-white/20
+        group relative flex h-full flex-col gap-6
+        overflow-hidden rounded-xl
+        border border-white/10 bg-white/[0.04] backdrop-blur-sm
+        p-[clamp(1.5rem,2.2vw,2.25rem)]
+        transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
+        hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]
       "
     >
-
-      <div className="relative h-full flex flex-col justify-between p-[clamp(1.5rem,2vw,2.25rem)]">
-
-
-        <div className="flex flex-col gap-2">
-
-          {/* Micro label */}
-          <span className="text-[0.7rem] uppercase tracking-[0.2em] text-white/40">
-            About
-          </span>
-
-          {/* Title */}
-          <h3
-            className="
-              text-[clamp(1.6rem,2.5vw,2.2rem)]
-              leading-tight
-              tracking-tight
-              text-white
-              font-semibold
-            "
-          >
-            {title}
-          </h3>
-
-        </div>
-
-        {/* Bottom */}
-        <div className="flex flex-col gap-6">
-
-
-
-          {/* Description */}
-          <p
-            className="
-              text-[clamp(0.95rem,1.4vw,1.05rem)]
-              leading-relaxed
-              text-white/90
-              max-w-[90%]
-              pt-2
-              
-            "
-          >
-            {description}
-          </p>
-
-        </div>
-
+      <div className="flex flex-col gap-2">
+        <span className="text-[0.7rem] uppercase tracking-[0.2em] text-[#FFC50F]/80">
+          {label}
+        </span>
+        <h3 className="text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-tight tracking-tight text-white">
+          {title}
+        </h3>
       </div>
 
-      {/* Corner detail (subtle personality) */}
-      <div className="absolute bottom-4 right-4 text-[#FFC50F] text-xs tracking-widest">
+      <p className="text-[clamp(0.95rem,1.2vw,1.05rem)] leading-relaxed text-white/80">
+        {description}
+      </p>
+
+      <div aria-hidden="true" className="mt-auto self-end text-xs tracking-widest text-[#FFC50F]">
         ✦
       </div>
-    </div>
+    </article>
   )
 }
 

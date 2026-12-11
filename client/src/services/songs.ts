@@ -1,7 +1,8 @@
-import {client} from '../lib/sanityClient'
+import { client } from '../lib/sanityClient'
 
 export async function getSongs() {
-  return client.fetch(`*[_type == "song"]{
+  return client.fetch(`*[_type == "song" && defined(audioFile.asset)] | order(releaseDate desc){
+    _id,
     title,
     artist,
     releaseDate,

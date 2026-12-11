@@ -14,11 +14,7 @@ export function useParallaxBackground(
       const el = ref.current
       if (!el) return
 
-      const baseZoom = 100
-      const zoomAmount = fromTop / 20
-      const newSize = baseZoom + zoomAmount
-
-      el.style.backgroundSize = `${newSize}%`
+      el.style.transform = `scale(${1 + Math.min(fromTop / 4000, 0.25)})`
 
       const blur = Math.min(fromTop / 100, 6)
       el.style.filter = `blur(${blur}px)`
@@ -42,7 +38,7 @@ export function useParallaxBackground(
 
     updateStyles()
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [ref])
 }

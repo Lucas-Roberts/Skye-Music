@@ -8,7 +8,7 @@ type Song = {
   _id: string
   title: string
   artist: string
-  releaseDate: string
+  releaseDate?: string
   audioFile: {
     asset: {
       url: string
@@ -20,6 +20,12 @@ type SongCardProps = {
   song: Song
 }
 
+function playPlayer(ws: WaveSurfer) {
+  if (activePlayer && activePlayer !== ws) activePlayer.pause()
+  activePlayer = ws
+  ws.play()
+}
+
 function SongCard({ song }: SongCardProps) {
   const waveformRef = useRef<HTMLDivElement | null>(null)
   const wavesurferRef = useRef<WaveSurfer | null>(null)
@@ -28,6 +34,7 @@ function SongCard({ song }: SongCardProps) {
   const [currentTime, setCurrentTime] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [initialized, setInitialized] = useState(false)
+  const playOnReady = useRef(false)
 
   // 🚀 Initialize WaveSurfer
   const initWaveSurfer = () => {
@@ -48,6 +55,10 @@ function SongCard({ song }: SongCardProps) {
 
     ws.on("ready", () => {
       setDuration(ws.getDuration())
+      if (playOnReady.current) {
+        playOnReady.current = false
+        playPlayer(ws)
+      }
     })
 
     ws.on("timeupdate", () => {
@@ -84,35 +95,30 @@ function SongCard({ song }: SongCardProps) {
     }
 
     return () => observer.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // 🧹 Cleanup on unmount
   useEffect(() => {
     return () => {
+      if (activePlayer === wavesurferRef.current) activePlayer = null
       wavesurferRef.current?.destroy()
       wavesurferRef.current = null
     }
   }, [])
 
   const togglePlay = () => {
-    let player = wavesurferRef.current
+    const player = wavesurferRef.current
 
-    // Init if needed
+    // Not loaded yet: load, then start as soon as the audio is ready
     if (!player) {
+      playOnReady.current = true
       initWaveSurfer()
-
-      // wait briefly then play
-      setTimeout(() => {
-        wavesurferRef.current?.play()
-        activePlayer = wavesurferRef.current
-      }, 300)
-
       return
     }
 
     if (activePlayer && activePlayer !== player) {
-      activePlayer.stop()
-      activePlayer.seekTo(0)
+      activePlayer.pause()
     }
 
     player.playPause()
@@ -133,11 +139,11 @@ function SongCard({ song }: SongCardProps) {
       className="
         relative
         w-full
-        h-55
+        h-[13.75rem]
         grid
         grid-rows-[60%_40%]
         min-h-0
-        rounded-lg
+        rounded-lg backdrop-blur-sm
         overflow-hidden
 
         bg-white/5
@@ -147,6 +153,7 @@ function SongCard({ song }: SongCardProps) {
         transition-all duration-500 ease-out
 
       
+        hover:-translate-y-1 hover:border-white/25
         hover:shadow-[0_15px_45px_rgba(0,0,0,0.6)]
       "
     >
@@ -169,16 +176,16 @@ function SongCard({ song }: SongCardProps) {
       {/* Content */}
       <div className="min-h-0 p-4 flex flex-col justify-between">
         <div className="grid gap-1">
-          <h2 className="text-[clamp(1rem,1.5vw,1.2rem)] font-medium tracking-tight text-white">
+          <h3 className="text-[clamp(1rem,1.5vw,1.2rem)] font-medium tracking-tight text-white">
             {song.title}
-          </h2>
+          </h3>
 
-          <div className="flex justify-between text-center">
+          <div className="flex items-center justify-between gap-3">
             <p className="text-[clamp(0.85rem,1.2vw,0.95rem)] text-white/60 font-light">
               {song.artist}
             </p>
 
-            <span className="text-[clamp(0.75rem,1vw,0.85rem)] text-white/40">
+            <span className="text-[clamp(0.75rem,1vw,0.85rem)] tabular-nums text-white/50">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
           </div>
@@ -190,12 +197,15 @@ function SongCard({ song }: SongCardProps) {
       {/* Play Button */}
       <button
         onClick={togglePlay}
+        type="button"
+        aria-label={`${playing ? "Pause" : "Play"} ${song.title}`}
+        aria-pressed={playing}
         className={`
           absolute
           right-5
           top-[60%]
           -translate-y-1/2
-          w-13 h-13
+          h-[3.25rem] w-[3.25rem]
           flex items-center justify-center
           rounded-full
 
@@ -208,7 +218,7 @@ function SongCard({ song }: SongCardProps) {
           cursor-pointer
 
           ${playing
-            ? "shadow-[0_0_25px_rgba(59,130,246,0.9)] scale-105"
+            ? "shadow-[0_0_25px_rgba(255,197,15,0.7)] scale-105"
             : ""
           }
         `}

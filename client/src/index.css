@@ -1,35 +1,82 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,wght@0,100..1000;1,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-accent: #ffc50f;
+  --color-ink: #161616;
+}
+
 @layer base {
-  html, body {
-    @apply bg-[#1f1f1f];
-    font-family: "DM Sans", sans-serif;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    background: #161616;
+  }
+  body {
+    @apply text-white antialiased;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: rgba(255, 197, 15, 0.35);
   }
 }
 
 @layer utilities {
-  .font-archivo {
-    font-family: "Archivo Black", sans-serif;
-  }
+  .font-archivo { font-family: "Archivo Black", sans-serif; }
 }
 
-html {
-    scroll-behavior: smooth;
+.waveform-info { display: none !important; }
+
+/* Fixed record background + readability overlay */
+.parallax-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  will-change: transform, filter, opacity;
+  transform-origin: center;
+}
+.parallax-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(22,22,22,0.25), rgba(22,22,22,0.7) 75%),
+    linear-gradient(to bottom, rgba(22,22,22,0.35), rgba(22,22,22,0.75));
+}
+.app-content { position: relative; }
+
+.blob {
+  position: absolute;
+  width: clamp(260px, 55vw, 800px);
+  height: clamp(260px, 55vw, 800px);
+  top: 50%;
+  right: 0;
+  transform: translate(30%, -50%);
+  background: radial-gradient(circle at 30% 30%, rgba(92,106,235,0.9), rgba(222,223,255,0.4));
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: blobFloat 12s ease-in-out infinite;
+}
+@keyframes blobFloat {
+  0%, 100% { transform: translate(30%, -50%) scale(1); }
+  50% { transform: translate(24%, -46%) scale(1.08); }
 }
 
-.waveform-info {
-    display: none !important;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .blob { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
-
-
-
-
-
-
-
-
-
-
-

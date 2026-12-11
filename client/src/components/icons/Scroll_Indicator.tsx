@@ -5,27 +5,18 @@ function ScrollIndicator() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setHidden(true)
-      }
+      if (window.scrollY > 10) setHidden(true)
     }
-
     window.addEventListener("scroll", handleScroll, { passive: true })
-
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
   return (
     <span
-      className={`
-        material-icons
-        absolute bottom-10 left-1/2 -translate-x-1/2
-        scale-230
-        transition-all duration-300
-        animate-bounce
-        sm:opacity-0
-        ${hidden ? "opacity-0 translate-y-10" : "opacity-30"}
-      `}
+      aria-hidden="true"
+      className={`material-icons pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-4xl transition-all duration-300 ${
+        hidden ? "translate-y-10 opacity-0" : "opacity-40"
+      }`}
     >
       keyboard_double_arrow_down
     </span>

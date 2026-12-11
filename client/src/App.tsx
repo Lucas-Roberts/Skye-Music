@@ -1,5 +1,4 @@
 import { useRef } from "react"
-import "./App.css"
 
 import Navbar from "./components/Navbar"
 import Hero from "./Sections/Hero"
