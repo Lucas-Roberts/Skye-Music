@@ -9,7 +9,7 @@ export default function Footer() {
             href="https://github.com/Lucas-Roberts/david-roberts-music-portfolio"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-1 underline underline-offset-4 transition-colors duration-200 hover:text-[#FFC50F]"
+            className="ml-1 underline underline-offset-4 transition-colors duration-200 hover:text-[#FF5F1F]"
           >
             on GitHub
           </a>

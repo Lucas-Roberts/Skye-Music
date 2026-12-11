@@ -9,15 +9,15 @@ function AboutCard({ label = "About", title, description }: AboutCardProps) {
     <article
       className="
         group relative flex h-full flex-col gap-6
-        overflow-hidden rounded-xl
-        border border-white/10 bg-white/[0.04] backdrop-blur-sm
+        overflow-hidden rounded-lg
+        border border-white/10 bg-black/30
         p-[clamp(1.5rem,2.2vw,2.25rem)]
         transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-        hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.07]
+        hover:border-[#FF5F1F]/60
       "
     >
       <div className="flex flex-col gap-2">
-        <span className="text-[0.7rem] uppercase tracking-[0.2em] text-[#FFC50F]/80">
+        <span className="text-[0.7rem] uppercase tracking-widest text-[#FF5F1F]">
           {label}
         </span>
         <h3 className="text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-tight tracking-tight text-white">
@@ -29,8 +29,8 @@ function AboutCard({ label = "About", title, description }: AboutCardProps) {
         {description}
       </p>
 
-      <div aria-hidden="true" className="mt-auto self-end text-xs tracking-widest text-[#FFC50F]">
-        ✦
+      <div aria-hidden="true" className="mt-auto self-end text-xl leading-none text-[#FF5F1F]">
+        ♪
       </div>
     </article>
   )

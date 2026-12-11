@@ -4,7 +4,7 @@ import Reveal from "../components/Reveal"
 const API_URL = "https://david-roberts-music-portfolio-server.onrender.com/contact"
 
 const inputClass =
-  "w-full rounded-md border border-white/10 bg-white/5 px-4 py-3.5 text-white placeholder:text-white/40 transition focus:border-[#FFC50F] focus:bg-white/[0.07] focus:outline-none focus:ring-2 focus:ring-[#FFC50F]/30"
+  "w-full rounded-md border border-white/10 bg-black/35 px-4 py-3.5 text-white placeholder:text-white/40 transition focus:border-[#FF5F1F] focus:outline-none"
 
 type Status = "idle" | "sending" | "success" | "error"
 
@@ -54,7 +54,7 @@ function ContactSection() {
         <Reveal delay={100} className="w-full">
         <form
           onSubmit={handleSubmit}
-          className="grid w-full gap-6 rounded-xl border border-white/10 bg-white/[0.04] p-[clamp(1.25rem,3vw,2.25rem)] backdrop-blur-sm"
+          className="grid w-full gap-6 rounded-lg border border-white/10 bg-black/30 p-[clamp(1.25rem,3vw,2.25rem)]"
         >
           <div className="grid gap-4 md:grid-cols-2">
             <div className="grid gap-1.5">
@@ -122,14 +122,14 @@ function ContactSection() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="w-full rounded-md bg-[#FFC50F] px-7 py-3 font-medium text-black shadow-[0_2px_20px_rgba(255,197,15,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_28px_rgba(255,197,15,0.55)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 md:w-fit"
+              className="w-full rounded-md bg-[#FF5F1F] px-7 py-3 font-medium text-black transition-all duration-300 hover:bg-[#ff7a45] disabled:cursor-not-allowed disabled:opacity-60 md:w-fit"
             >
               {status === "sending" ? "Sending..." : "Send Message"}
             </button>
 
             <div aria-live="polite" className="text-sm">
               {status === "success" && (
-                <p className="text-green-400">Thanks! Your message has been sent. I’ll get back to you soon.</p>
+                <p className="text-[#FF5F1F]">Thanks! Your message has been sent. I’ll get back to you soon.</p>
               )}
               {status === "error" && (
                 <p className="text-red-400">Sorry, your message couldn’t be sent. Please try again in a moment.</p>

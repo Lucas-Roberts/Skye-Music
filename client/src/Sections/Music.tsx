@@ -78,7 +78,7 @@ function Music() {
               text-center
               border border-dashed border-white/20
               rounded-lg min-h-[13.75rem] p-6
-              bg-white/[0.03]
+              bg-black/20
               text-white/50
               transition-all duration-300
               hover:border-white/40 hover:text-white/70

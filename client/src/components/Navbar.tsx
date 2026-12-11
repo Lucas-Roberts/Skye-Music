@@ -31,14 +31,14 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#161616]/70 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.3)]"
+      className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#161616]/85 backdrop-blur-md"
     >
       <div className="mx-auto max-w-[100rem] px-[clamp(1rem,4vw,3rem)]">
         <div className="flex h-16 items-center justify-between">
           <a
             href="#Home"
             onClick={() => setActive("")}
-            className="text-lg font-semibold tracking-tight text-white/90 transition-colors duration-300 hover:text-[#FFC50F] md:text-xl"
+            className="text-lg font-semibold tracking-tight text-white/90 transition-colors duration-300 hover:text-[#FF5F1F] md:text-xl"
           >
             Skye<span className="text-white/50">-Music</span>
           </a>
@@ -56,7 +56,7 @@ export default function Navbar() {
               >
                 {tab}
                 <span
-                  className={`absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-[#FFC50F] transition-all duration-300 ${
+                  className={`absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-[#FF5F1F] transition-all duration-300 ${
                     active === tab ? "scale-x-100 opacity-100" : "scale-x-50 opacity-0"
                   }`}
                 />

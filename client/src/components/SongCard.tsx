@@ -42,8 +42,8 @@ function SongCard({ song }: SongCardProps) {
 
     const ws = WaveSurfer.create({
       container: waveformRef.current,
-      waveColor: "rgb(160,165,171)",
-      progressColor: "rgba(255,255,255,1)",
+      waveColor: "rgba(255,255,255,0.35)",
+      progressColor: "#FF5F1F",
       height: 90,
       barWidth: 1,
       barGap: 2,
@@ -143,18 +143,17 @@ function SongCard({ song }: SongCardProps) {
         grid
         grid-rows-[60%_40%]
         min-h-0
-        rounded-lg backdrop-blur-sm
+        rounded-lg
         overflow-hidden
 
-        bg-white/5
+        bg-black/30
         border border-white/10
 
-        shadow-[0_10px_35px_rgba(0,0,0,0.45)]
+        
         transition-all duration-500 ease-out
 
       
-        hover:-translate-y-1 hover:border-white/25
-        hover:shadow-[0_15px_45px_rgba(0,0,0,0.6)]
+        hover:border-[#FF5F1F]/60
       "
     >
       {/* Waveform */}
@@ -209,18 +208,12 @@ function SongCard({ song }: SongCardProps) {
           flex items-center justify-center
           rounded-full
 
-          bg-[#FFC50F]
+          bg-[#FF5F1F]
           transition-all duration-300
           hover:scale-110 
           active:scale-95
 
-          shadow-lg
           cursor-pointer
-
-          ${playing
-            ? "shadow-[0_0_25px_rgba(255,197,15,0.7)] scale-105"
-            : ""
-          }
         `}
       >
         <PlayPauseIcon className="scale-50" playing={playing} />

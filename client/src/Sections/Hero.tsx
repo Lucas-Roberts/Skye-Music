@@ -27,7 +27,7 @@ function Hero() {
 
         <p
           className={`
-            mb-4 text-sm uppercase tracking-[0.25em] text-[#FFC50F]
+            mb-4 text-sm font-medium uppercase tracking-widest text-white/60
             transition-all duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)]
             ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-16"}
           `}
@@ -48,7 +48,7 @@ function Hero() {
           `}
         >
           Discover Your
-          <span className="block text-white/70">
+          <span className="block text-[#FF5F1F]">
             Next Favorite Sound
           </span>
         </h1>
@@ -77,10 +77,9 @@ function Hero() {
             href="#Music"
             className="
               group inline-flex h-12 items-center gap-2 rounded-md px-6
-              bg-[#FFC50F] font-medium text-black
-              shadow-[0_2px_20px_rgba(255,197,15,0.35)]
+              bg-[#FF5F1F] font-medium text-black
               transition-all duration-300
-              hover:-translate-y-0.5 hover:shadow-[0_4px_30px_rgba(255,197,15,0.7)]
+              hover:bg-[#ff7a45]
             "
           >
             My Tracks
@@ -92,18 +91,15 @@ function Hero() {
             href="#Contact"
             className="
               inline-flex h-12 items-center rounded-md px-6
-              border border-white/25 font-medium text-white
+              border border-white/30 font-medium text-white
               transition-all duration-300
-              hover:border-white/60 hover:bg-white/10
+              hover:border-[#FF5F1F] hover:text-[#FF5F1F]
             "
           >
             Get in Touch
           </a>
         </div>
       </div>
-
-      {/* Blob */}
-      <div className="blob" />
 
       {/* Scroll indicator */}
       <ScrollIndicator />
